@@ -1,6 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { useLenis } from "@/hooks/useLenis";
+import msImg from "@/assets/services/ms.png";
+import fsImg from "@/assets/services/fs.png";
+import gsImg from "@/assets/services/gs.png";
+import wsImg from "@/assets/services/ws.png";
+import mkImg from "@/assets/services/mk.png";
+import hrImg from "@/assets/services/hr.png";
+import srImg from "@/assets/services/sr.png";
+import aboutImg from "@/assets/services/about.png";
+import { FaWhatsapp, FaInstagram, FaTiktok, FaSnapchat } from "react-icons/fa6";
+import type { IconType } from "react-icons";
+import logoImg from "@/assets/services/logo.png";
+import heroLogoImg from "@/assets/services/hero-logo.png";
+
 import FlowerScene, {
   defaultFlowerState,
   type FlowerState,
@@ -157,11 +170,7 @@ function Nav({ scrolled }: { scrolled: boolean }) {
         }}
       >
         <a href="#top" className="flex items-center gap-3">
-          <LogoMark className="h-9 w-9" />
-          <div className="leading-tight">
-            <div className="font-display text-lg tracking-[0.2em] text-cocoa">THE BALANCE</div>
-            <div className="text-[10px] tracking-[0.4em] text-cocoa-soft">WELLNESS & SPA</div>
-          </div>
+          <img src={logoImg} alt="THE BALANCE Wellness & Spa" className="h-10 w-auto" />
         </a>
         <nav className="hidden items-center gap-9 md:flex">
           {links.map(([href, label]) => (
@@ -247,7 +256,11 @@ function IntroSection() {
   return (
     <SectionShell id="top" className="flex items-center justify-center">
       <div className="text-center" data-reveal>
-        <LogoMark className="mx-auto h-28 w-28 animate-float md:h-36 md:w-36" />
+        <img
+          src={heroLogoImg}
+          alt="THE BALANCE"
+          className="mx-auto h-36 w-36 animate-float md:h-44 md:w-44 object-contain"
+        />
         <h1 className="font-display mt-8 text-5xl tracking-[0.3em] text-cocoa md:text-7xl">
           THE BALANCE
         </h1>
@@ -267,7 +280,7 @@ function HeroSection() {
     <SectionShell className="flex items-center justify-center">
       <div className="relative mx-auto max-w-3xl text-center">
         <div className="frost-strong rounded-[2rem] px-8 py-14 md:px-14 md:py-20" data-reveal>
-          <p className="text-xs tracking-[0.5em] text-rose-gold">صالون نسائي · سبا · عناية فاخرة</p>
+          <p className="text-2xl tracking-[0.5em] text-rose-gold">صالون نسائي · سبا · عناية فاخرة</p>
           <h2 className="font-display mt-6 text-5xl leading-[1.15] text-cocoa md:text-7xl">
             توازنكِ <span className="text-rose-gold">يبدأ</span> من هنا
           </h2>
@@ -316,10 +329,10 @@ function ZoomSection() {
 function AboutSection() {
   return (
     <SectionShell id="about" className="flex items-center">
-      <div className="mx-auto grid w-full max-w-7xl items-center gap-12 md:grid-cols-2">
+      <div className="mx-auto grid w-full max-w-7xl items-center gap-12 md:grid-cols-[3fr_2fr]">
         <div className="order-2 md:order-1" data-reveal>
           <div className="frost-strong rounded-[2rem] p-10 md:p-14">
-            <p className="text-xs tracking-[0.5em] text-rose-gold">عن الصالون</p>
+            <p className="text-4xl tracking-[.5em] text-rose-gold">عن الصالون</p>
             <h3 className="font-display mt-4 text-4xl leading-tight text-cocoa md:text-5xl">
               ملاذكِ الخاص للعناية
               <br /> والاسترخاء.
@@ -342,7 +355,7 @@ function AboutSection() {
           </div>
         </div>
         <div className="order-1 md:order-2" data-reveal data-reveal-delay="2">
-          <PhotoPlaceholder ratio="aspect-[4/5]" tone="rose" caption="ركن الاسترخاء" />
+          <PhotoPlaceholder ratio="aspect-[4/5]" tone="rose"  image={aboutImg} />
         </div>
       </div>
     </SectionShell>
@@ -353,10 +366,12 @@ function PhotoPlaceholder({
   ratio = "aspect-[4/5]",
   tone = "rose",
   caption,
+  image,
 }: {
   ratio?: string;
   tone?: "rose" | "cream" | "cocoa";
   caption?: string;
+  image?: string;
 }) {
   const bg =
     tone === "rose"
@@ -366,7 +381,14 @@ function PhotoPlaceholder({
         : "linear-gradient(135deg,#6B4541 0%,#B76E50 100%)";
   return (
     <div className={`relative ${ratio} w-full overflow-hidden rounded-[2rem] shadow-[0_30px_80px_-30px_rgba(107,69,65,0.4)]`}>
-      <div className="absolute inset-0" style={{ background: bg, filter: "blur(0.4px)" }} />
+      {image ? (
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: `url(${image})` }}
+        />
+      ) : (
+        <div className="absolute inset-0" style={{ background: bg, filter: "blur(0.4px)" }} />
+      )}
       <div className="absolute inset-0 mix-blend-overlay opacity-50"
         style={{ background: "radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.6), transparent 55%)" }} />
       <div className="absolute inset-0 ring-1 ring-inset ring-white/30" />
@@ -381,30 +403,31 @@ function PhotoPlaceholder({
 
 function ServicesSection() {
   const services = [
-    { name: "مساج استرخائي", desc: "لمسات تُذيب توتر يومكِ وتعيد لجسمكِ خفّته.", duration: "٦٠ دقيقة", price: "من ٢٥٠ ر.س", icon: <IconLeaf />,
-      img: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80" },
-    { name: "عناية فاخرة بالبشرة (فيشل)", desc: "بروتوكول إشراق وتنقية مُصمّم لنوع بشرتكِ.", duration: "٤٥ دقيقة", price: "من ٢٠٠ ر.س", icon: <IconDrop />,
-      img: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&q=80" },
-    { name: "حمّام مغربي ملكي", desc: "طقس تنقية شرقي أصيل بالصابون البلدي والأرغان.", duration: "٩٠ دقيقة", price: "من ٣٠٠ ر.س", icon: <IconStone />,
-      img: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=80" },
-    { name: "جلسات سبا واسترخاء", desc: "طقس متكامل من البداية للنهاية لاستعادة توازنكِ.", duration: "٧٥ دقيقة", price: "من ٢٨٠ ر.س", icon: <IconLotus />,
-      img: "https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=900&q=80" },
-    { name: "علاج بالزيوت العطرية (أروماثيرابي)", desc: "روائح تُوقظ الحواس وتُهدّئ الذهن.", duration: "٦٠ دقيقة", price: "من ٢٦٠ ر.س", icon: <IconFlask />,
+    { name: "مساج استرخائي", desc: "لمسات تُذيب توتر يومكِ وتعيد لجسمكِ خفّته.",  price: "من 250 ر.س", icon: <IconLeaf />,
+      img: msImg
+    },
+    { name: "عناية فاخرة بالبشرة (فيشل)", desc: "بروتوكول إشراق وتنقية مُصمّم لنوع بشرتكِ.", price: "من 200 ر.س", icon: <IconDrop />,
+      img: fsImg },
+    { name: "حمّام مغربي ملكي", desc: "طقس تنقية شرقي أصيل بالصابون البلدي والأرغان.", price: "من 300 ر.س", icon: <IconStone />,
+      img: gsImg },
+    { name: "جلسات سبا واسترخاء", desc: "طقس متكامل من البداية للنهاية لاستعادة توازنكِ.", price: "من 280 ر.س", icon: <IconLotus />,
+      img: wsImg  },
+    { name: "علاج بالزيوت العطرية (أروماثيرابي)", desc: "روائح تُوقظ الحواس وتُهدّئ الذهن.", price: "من 260 ر.س", icon: <IconFlask />,
       img: "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=900&q=80" },
-    { name: "عناية بالأظافر (مانيكير وباديكير)", desc: "تفاصيل صغيرة تصنع لمعانكِ وأناقتكِ.", duration: "٥٠ دقيقة", price: "من ١٥٠ ر.س", icon: <IconSparkle />,
+    { name: "عناية بالأظافر (مانيكير وباديكير)", desc: "تفاصيل صغيرة تصنع لمعانكِ وأناقتكِ.", price: "من 150 ر.س", icon: <IconSparkle />,
       img: "https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=900&q=80" },
-    { name: "مكياج احترافي", desc: "إطلالة مرسومة بعنايةٍ تليق بمناسبتكِ المميزة.", duration: "٦٠ دقيقة", price: "من ٣٥٠ ر.س", icon: <IconBrush />,
-      img: "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=900&q=80" },
-    { name: "تسريحات شعر", desc: "تسريحات راقية لكل مناسبة بلمسةٍ أنيقة.", duration: "٤٥ دقيقة", price: "من ٢٠٠ ر.س", icon: <IconHair />,
-      img: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=80" },
-    { name: "قص وتصفيف الشعر", desc: "قصّات عصرية وتصفيف يُبرز جمال شعركِ.", duration: "٣٠ دقيقة", price: "من ١٢٠ ر.س", icon: <IconScissors />,
-      img: "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=900&q=80" },
+    { name: "مكياج احترافي", desc: "إطلالة مرسومة بعنايةٍ تليق بمناسبتكِ المميزة.",  price: "من 350 ر.س", icon: <IconBrush />,
+      img: mkImg },
+    { name: "تسريحات شعر", desc: "تسريحات راقية لكل مناسبة بلمسةٍ أنيقة.",  price: "من 200 ر.س", icon: <IconHair />,
+      img: hrImg },
+    { name: "قص وتصفيف الشعر", desc: "قصّات عصرية وتصفيف يُبرز جمال شعركِ.",  price: "من 120 ر.س", icon: <IconScissors />,
+      img: srImg },
   ];
   return (
     <SectionShell id="services">
       <div className="mx-auto max-w-7xl">
         <div className="mb-16 max-w-xl" data-reveal>
-          <p className="text-xs tracking-[0.5em] text-rose-gold">خدماتنا</p>
+          <p className="text-4xl tracking-[0.5em] text-rose-gold">خدماتنا</p>
           <h3 className="font-display mt-4 text-4xl leading-tight text-cocoa md:text-6xl">
             طقوس صُمِّمت لتدليلكِ.
           </h3>
@@ -442,9 +465,6 @@ function ServicesSection() {
                   <div className="flex h-12 w-12 items-center justify-center rounded-full border border-white/60 bg-white/60 text-rose-deep backdrop-blur-md transition group-hover:scale-110">
                     {s.icon}
                   </div>
-                  <span className="rounded-full border border-white/40 bg-white/30 px-3 py-1 text-[10px] tracking-[0.3em] text-white backdrop-blur">
-                    ⏱ {s.duration}
-                  </span>
                 </div>
                 <div className="mt-auto">
                   <h4 className="font-display text-2xl text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.25)] md:text-[1.65rem]">
@@ -475,27 +495,27 @@ function PackagesSection() {
     {
       name: "باقة العروس",
       tag: "الأكثر طلباً",
-      price: "١٤٩٠ ر.س",
-      items: ["حمّام مغربي ملكي", "فيشل عروس مخصّص", "مساج استرخائي ٦٠ د", "مانيكير وباديكير فاخر"],
+      price: "1490 ر.س",
+      items: ["حمّام مغربي ملكي", "فيشل عروس مخصّص", "مساج استرخائي 60 د", "مانيكير وباديكير فاخر"],
     },
     {
       name: "باقة الاسترخاء الكامل",
       tag: "ثلاث ساعات تدليل",
-      price: "٨٩٠ ر.س",
-      items: ["مساج أروماثيرابي ٧٥ د", "حمّام مغربي", "فيشل ترطيب عميق", "كوب شاي وراحة"],
+      price: "890 ر.س",
+      items: ["مساج أروماثيرابي 75 د", "حمّام مغربي", "فيشل ترطيب عميق", "كوب شاي وراحة"],
     },
     {
       name: "باقة العناية الشهرية",
       tag: "اشتراك شهري",
-      price: "٦٥٠ ر.س",
-      items: ["جلستا فيشل شهرياً", "مانيكير وباديكير", "مساج استرخائي ٦٠ د", "خصم ١٥٪ على باقي الخدمات"],
+      price: "650 ر.س",
+      items: ["جلستا فيشل شهرياً", "مانيكير وباديكير", "مساج استرخائي 60 د", "خصم ١٥٪ على باقي الخدمات"],
     },
   ];
   return (
     <SectionShell id="packages">
       <div className="mx-auto max-w-7xl">
         <div className="mb-14 max-w-xl" data-reveal>
-          <p className="text-xs tracking-[0.5em] text-rose-gold">باقاتنا المميزة</p>
+          <p className="text-4xl tracking-[0.5em] text-rose-gold">باقاتنا المميزة</p>
           <h3 className="font-display mt-4 text-4xl leading-tight text-cocoa md:text-5xl">
             تجارب متكاملة بسعرٍ مميّز.
           </h3>
@@ -543,7 +563,7 @@ function PackagesSection() {
 function WhyUsSection() {
   const points = [
     { t: "أجواء فاخرة وهادئة", d: "موسيقى، عطور، وإضاءة مدروسة لراحتكِ.", icon: <IconLotus /> },
-    { t: "خصوصية كاملة للسيدات", d: "صالون نسائي ١٠٠٪ — بيئة آمنة ومريحة.", icon: <IconDrop /> },
+    { t: "خصوصية كاملة للسيدات", d: "صالون نسائي 100% — بيئة آمنة ومريحة.", icon: <IconDrop /> },
     { t: "خبيرات تجميل محترفات", d: "فريق معتمد بخبرة سنوات في عالم الجمال.", icon: <IconSparkle /> },
     { t: "منتجات عالمية فاخرة", d: "أرقى الماركات العالمية في كل خدمة.", icon: <IconFlask /> },
   ];
@@ -551,7 +571,7 @@ function WhyUsSection() {
     <SectionShell id="why" minH="min-h-[80vh]" className="flex items-center">
       <div className="mx-auto w-full max-w-6xl">
         <div className="mb-12 text-center" data-reveal>
-          <p className="text-xs tracking-[0.5em] text-rose-gold">لماذا تختاريننا</p>
+          <p className="text-4xl tracking-[0.5em] text-rose-gold">لماذا تختاريننا</p>
           <h3 className="font-display mt-4 text-4xl leading-tight text-cocoa md:text-5xl">
             تفاصيل صغيرة تصنع فرقاً كبيراً.
           </h3>
@@ -627,7 +647,7 @@ function TestimonialSection() {
     <SectionShell id="testimonials" className="flex items-center">
       <div className="mx-auto w-full max-w-7xl">
         <div className="mb-12 text-center" data-reveal>
-          <p className="text-xs tracking-[0.5em] text-rose-gold">آراء عميلاتنا</p>
+          <p className="text-4xl tracking-[0.5em] text-rose-gold">آراء عميلاتنا</p>
           <h3 className="font-display mt-4 text-4xl leading-tight text-cocoa md:text-5xl">
             تجاربٌ حقيقية… بكلماتهن.
           </h3>
@@ -673,18 +693,18 @@ function FaqSection() {
   const [open, setOpen] = useState<number>(0);
   return (
     <SectionShell id="faq" className="flex items-center">
-      <div className="mx-auto grid w-full max-w-6xl items-start gap-12 md:grid-cols-2">
-        <div data-reveal>
-          <p className="text-xs tracking-[0.5em] text-rose-gold">الأسئلة الشائعة</p>
+      <div className="mx-auto flex w-full max-w-4xl flex-col items-center gap-12">
+        <div className="text-center" data-reveal>
+          <p className="text-4xl tracking-[0.5em] text-rose-gold">الأسئلة الشائعة</p>
           <h3 className="font-display mt-4 text-4xl leading-tight text-cocoa md:text-5xl">
             كل ما تودّين معرفته
             <br /> قبل زيارتكِ.
           </h3>
-          <p className="mt-5 max-w-md text-cocoa-soft leading-loose">
+          <p className="mx-auto mt-5 max-w-md text-cocoa-soft leading-loose">
             وإن لم تجدي إجابتكِ هنا، يسعدنا الإجابة عبر الواتساب أو الهاتف.
           </p>
         </div>
-        <div className="space-y-3" data-reveal data-reveal-delay="2">
+        <div className="w-full space-y-3" data-reveal data-reveal-delay="2">
           {items.map((it, i) => {
             const isOpen = open === i;
             return (
@@ -696,6 +716,7 @@ function FaqSection() {
                 }`}
               >
                 <div className="flex items-center justify-between gap-4">
+                  <span className="text-base text-cocoa">{it.q}</span>
                   <span
                     className={`font-display text-2xl leading-none text-rose-gold transition-transform ${
                       isOpen ? "rotate-45" : ""
@@ -703,7 +724,6 @@ function FaqSection() {
                   >
                     +
                   </span>
-                  <span className="text-base text-cocoa">{it.q}</span>
                 </div>
                 <div
                   className={`grid overflow-hidden text-sm leading-loose text-cocoa-soft transition-all duration-500 ${
@@ -726,7 +746,7 @@ function ContactSection() {
     <SectionShell id="contact" className="flex items-center">
       <div className="mx-auto w-full max-w-7xl">
         <div className="mb-12 text-center" data-reveal>
-          <p className="text-xs tracking-[0.5em] text-rose-gold">تواصلي معنا</p>
+          <p className="text-4xl tracking-[0.5em] text-rose-gold">تواصلي معنا</p>
           <h3 className="font-display mt-4 text-4xl leading-tight text-cocoa md:text-6xl">
             احجزي موعدكِ الآن.
           </h3>
@@ -801,8 +821,8 @@ function ContactSection() {
                 966501234567<br />hello@thebalance.spa
               </p>
               <div className="mt-4 flex gap-3">
-                <SocialDot label="واتساب" />
-                <SocialDot label="انستغرام" />
+                <SocialDot icon={FaWhatsapp} label="واتساب" />
+                <SocialDot icon={FaInstagram} label="انستغرام" />
               </div>
             </div>
           </div>
@@ -833,13 +853,14 @@ function Field({
   );
 }
 
-function SocialDot({ label }: { label: string }) {
+function SocialDot({ icon: Icon, label }: { icon: IconType; label: string }) {
   return (
     <a
       href="#"
-      className="rounded-full border border-cocoa/15 bg-white/50 px-4 py-2 text-[10px] tracking-[0.3em] text-cocoa transition hover:bg-white/80"
+      aria-label={label}
+      className="flex h-11 w-11 items-center justify-center rounded-full border border-cocoa/15 bg-white/50 text-cocoa transition hover:bg-white/80"
     >
-      {label}
+      <Icon size={18} />
     </a>
   );
 }
@@ -857,11 +878,7 @@ function Footer() {
       <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-4">
         <div className="md:col-span-2">
           <div className="flex items-center gap-3">
-            <LogoMark className="h-9 w-9" />
-            <div className="leading-tight">
-              <div className="font-display tracking-[0.3em] text-cocoa">THE BALANCE</div>
-              <div className="text-[10px] tracking-[0.4em] text-cocoa-soft">WELLNESS & SPA</div>
-            </div>
+            <img src={logoImg} alt="THE BALANCE Wellness & Spa" className="h-10 w-auto" />
           </div>
           <p className="mt-5 max-w-sm text-sm leading-loose text-cocoa-soft">
             جمالكِ يبدأ من هنا — صالون نسائي فاخر للعناية والاسترخاء في قلب الرياض.
@@ -880,14 +897,14 @@ function Footer() {
         <div>
           <h5 className="text-xs tracking-[0.3em] text-rose-gold">تابعينا</h5>
           <div className="mt-4 flex flex-wrap gap-2">
-            <SocialDot label="انستغرام" />
-            <SocialDot label="واتساب" />
-            <SocialDot label="تيك توك" />
+            <SocialDot icon={FaTiktok} label="تيك توك" />
+            <SocialDot icon={FaSnapchat} label="سناب شات" />
+            <SocialDot icon={FaInstagram} label="انستغرام" />
           </div>
         </div>
       </div>
       <div className="mx-auto mt-10 max-w-7xl border-t border-cocoa/10 pt-6 text-center text-[11px] tracking-[0.3em] text-cocoa-soft">
-        © {new Date().getFullYear()} THE BALANCE — جميع الحقوق محفوظة
+        © {new Date().getFullYear()} مجموعة تركي عمر.
       </div>
     </footer>
   );
