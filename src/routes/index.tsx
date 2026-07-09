@@ -177,7 +177,7 @@ function Nav({ scrolled }: { scrolled: boolean }) {
             <a
               key={href}
               href={href}
-              className="story-link text-sm tracking-wider text-cocoa/85 hover:text-cocoa"
+              className="story-link text-sm tracking-normal text-cocoa/85 hover:text-cocoa"
             >
               {label}
             </a>
@@ -185,7 +185,7 @@ function Nav({ scrolled }: { scrolled: boolean }) {
         </nav>
         <a
           href="#contact"
-          className="hidden rounded-full px-5 py-2 text-xs tracking-widest text-white shadow-[0_10px_30px_-10px_rgba(183,110,80,0.55)] transition hover:opacity-95 bg-rose-gold md:inline-block"
+          className="hidden rounded-full px-5 py-2 text-xs tracking-normal text-white shadow-[0_10px_30px_-10px_rgba(183,110,80,0.55)] transition hover:opacity-95 bg-rose-gold md:inline-block"
         >
           احجزي موعدكِ
         </a>
@@ -268,7 +268,7 @@ function IntroSection() {
         <p className="mt-4 text-xs tracking-[0.6em] text-cocoa-soft md:text-sm">
           WELLNESS · SPA · RITUAL
         </p>
-        <p className="mt-10 text-sm tracking-widest text-cocoa-soft">انزلي لبدء رحلتكِ</p>
+        <p className="mt-10 text-sm tracking-normal text-cocoa-soft">انزلي لبدء رحلتكِ</p>
         <div className="mx-auto mt-3 h-12 w-px animate-pulse bg-gradient-to-b from-rose-deep/60 to-transparent" />
       </div>
     </SectionShell>
@@ -280,7 +280,7 @@ function HeroSection() {
     <SectionShell className="flex items-center justify-center">
       <div className="relative mx-auto max-w-3xl text-center">
         <div className="frost-strong rounded-[2rem] px-8 py-14 md:px-14 md:py-20" data-reveal>
-          <p className="text-2xl tracking-[0.5em] text-rose-gold">صالون نسائي · سبا · عناية فاخرة</p>
+          <p className="text-2xl tracking-normal text-rose-gold">صالون نسائي · سبا · عناية فاخرة</p>
           <h2 className="font-display mt-6 text-5xl leading-[1.15] text-cocoa md:text-7xl">
             توازنكِ <span className="text-rose-gold">يبدأ</span> من هنا
           </h2>
@@ -291,18 +291,18 @@ function HeroSection() {
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <a
               href="#contact"
-              className="rounded-full px-8 py-3 text-sm tracking-widest text-white shadow-[0_18px_40px_-12px_rgba(183,110,80,0.6)] transition hover:-translate-y-0.5 hover:opacity-95 bg-rose-gold"
+              className="rounded-full px-8 py-3 text-sm tracking-normal text-white shadow-[0_18px_40px_-12px_rgba(183,110,80,0.6)] transition hover:-translate-y-0.5 hover:opacity-95 bg-rose-gold"
             >
               احجزي جلستكِ الآن
             </a>
             <a
               href="#services"
-              className="story-link rounded-full border border-cocoa/15 bg-white/40 px-7 py-3 text-sm tracking-widest text-cocoa backdrop-blur"
+              className="story-link rounded-full border border-cocoa/15 bg-white/40 px-7 py-3 text-sm tracking-normal text-cocoa backdrop-blur"
             >
               تصفّحي خدماتنا
             </a>
           </div>
-          <p className="mt-10 text-[11px] tracking-[0.35em] text-cocoa-soft">
+          <p className="mt-10 text-[11px] tracking-normal text-cocoa-soft">
             صالون نسائي متكامل للعناية والجمال · بيئة فاخرة وخصوصية تامة
           </p>
         </div>
@@ -315,7 +315,7 @@ function ZoomSection() {
   return (
     <SectionShell className="flex items-center justify-center" minH="min-h-[80vh]">
       <div className="frost rounded-[2rem] px-10 py-12 text-center max-w-xl" data-reveal>
-        <p className="text-xs tracking-[0.5em] text-rose-gold">ادخلي القلب</p>
+        <p className="text-2xl tracking-normal ">ادخلي القلب</p>
         <h3 className="font-display mt-4 text-3xl leading-snug text-cocoa md:text-4xl">
           تنفّسي… ودعي كل بتلة تأخذكِ
           <br />
@@ -332,7 +332,7 @@ function AboutSection() {
       <div className="mx-auto grid w-full max-w-7xl items-center gap-12 md:grid-cols-[3fr_2fr]">
         <div className="order-2 md:order-1" data-reveal>
           <div className="frost-strong rounded-[2rem] p-10 md:p-14">
-            <p className="text-4xl tracking-[.5em] text-rose-gold">عن الصالون</p>
+            <p className="text-4xl tracking-normal text-rose-gold">عن الصالون</p>
             <h3 className="font-display mt-4 text-4xl leading-tight text-cocoa md:text-5xl">
               ملاذكِ الخاص للعناية
               <br /> والاسترخاء.
@@ -347,7 +347,7 @@ function AboutSection() {
               فريقنا من الخبيرات المعتمدات يستخدم منتجاتٍ عالمية فاخرة
               ليُقدّم لكِ تجربةً حسّية متكاملة من اللحظة الأولى.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3 text-[11px] tracking-[0.3em] text-cocoa-soft">
+            <div className="mt-8 flex flex-wrap gap-3 text-[11px] tracking-normal text-cocoa-soft">
               <span className="rounded-full border border-cocoa/15 bg-white/40 px-4 py-1.5">خصوصية تامة</span>
               <span className="rounded-full border border-cocoa/15 bg-white/40 px-4 py-1.5">خبيرات معتمدات</span>
               <span className="rounded-full border border-cocoa/15 bg-white/40 px-4 py-1.5">منتجات فاخرة</span>
@@ -393,7 +393,7 @@ function PhotoPlaceholder({
         style={{ background: "radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.6), transparent 55%)" }} />
       <div className="absolute inset-0 ring-1 ring-inset ring-white/30" />
       {caption && (
-        <span className="absolute bottom-4 right-4 rounded-full bg-white/40 px-4 py-1.5 text-[11px] tracking-[0.3em] text-cocoa backdrop-blur">
+        <span className="absolute bottom-4 right-4 rounded-full bg-white/40 px-4 py-1.5 text-[11px] tracking-normal text-cocoa backdrop-blur">
           {caption}
         </span>
       )}
@@ -427,7 +427,7 @@ function ServicesSection() {
     <SectionShell id="services">
       <div className="mx-auto max-w-7xl">
         <div className="mb-16 max-w-xl" data-reveal>
-          <p className="text-4xl tracking-[0.5em] text-rose-gold">خدماتنا</p>
+          <p className="text-4xl tracking-normal text-rose-gold">خدماتنا</p>
           <h3 className="font-display mt-4 text-4xl leading-tight text-cocoa md:text-6xl">
             طقوس صُمِّمت لتدليلكِ.
           </h3>
@@ -472,10 +472,10 @@ function ServicesSection() {
                   </h4>
                   <p className="mt-2 text-sm leading-relaxed text-white/90">{s.desc}</p>
                   <div className="mt-5 flex items-center justify-between border-t border-white/25 pt-4">
-                    <span className="text-xs tracking-[0.3em] text-white">{s.price}</span>
+                    <span className="text-xs tracking-normal text-white">{s.price}</span>
                     <a
                       href="#contact"
-                      className="rounded-full bg-white/90 px-4 py-1.5 text-[11px] tracking-[0.3em] text-cocoa transition hover:bg-white"
+                      className="rounded-full bg-white/90 px-4 py-1.5 text-[11px] tracking-normal text-cocoa transition hover:bg-white"
                     >
                       احجزي
                     </a>
@@ -508,14 +508,14 @@ function PackagesSection() {
       name: "باقة العناية الشهرية",
       tag: "اشتراك شهري",
       price: "650 ر.س",
-      items: ["جلستا فيشل شهرياً", "مانيكير وباديكير", "مساج استرخائي 60 د", "خصم ١٥٪ على باقي الخدمات"],
+      items: ["جلستا فيشل شهرياً", "مانيكير وباديكير", "مساج استرخائي 60 د", "خصم 15% على باقي الخدمات"],
     },
   ];
   return (
     <SectionShell id="packages">
       <div className="mx-auto max-w-7xl">
         <div className="mb-14 max-w-xl" data-reveal>
-          <p className="text-4xl tracking-[0.5em] text-rose-gold">باقاتنا المميزة</p>
+          <p className="text-4xl tracking-normal text-rose-gold">باقاتنا المميزة</p>
           <h3 className="font-display mt-4 text-4xl leading-tight text-cocoa md:text-5xl">
             تجارب متكاملة بسعرٍ مميّز.
           </h3>
@@ -532,7 +532,7 @@ function PackagesSection() {
               data-reveal-delay={i + 1}
             >
               <div className="flex items-center justify-between">
-                <span className="text-[10px] tracking-[0.3em] text-rose-gold">{p.tag}</span>
+                <span className="text-[10px] tracking-normal text-rose-gold">{p.tag}</span>
                 <span className="h-px w-10 bg-rose-gold/50" />
               </div>
               <h4 className="font-display mt-4 text-3xl text-cocoa">{p.name}</h4>
@@ -548,7 +548,7 @@ function PackagesSection() {
               </ul>
               <a
                 href="#contact"
-                className="mt-8 inline-block w-full rounded-full px-6 py-3 text-center text-xs tracking-[0.3em] text-white shadow-[0_14px_30px_-12px_rgba(183,110,80,0.55)] transition hover:-translate-y-0.5 hover:opacity-95 bg-rose-gold"
+                className="mt-8 inline-block w-full rounded-full px-6 py-3 text-center text-xs tracking-normal text-white shadow-[0_14px_30px_-12px_rgba(183,110,80,0.55)] transition hover:-translate-y-0.5 hover:opacity-95 bg-rose-gold"
               >
                 احجزي الباقة
               </a>
@@ -571,7 +571,7 @@ function WhyUsSection() {
     <SectionShell id="why" minH="min-h-[80vh]" className="flex items-center">
       <div className="mx-auto w-full max-w-6xl">
         <div className="mb-12 text-center" data-reveal>
-          <p className="text-4xl tracking-[0.5em] text-rose-gold">لماذا تختاريننا</p>
+          <p className="text-4xl tracking-normal text-rose-gold">لماذا تختاريننا</p>
           <h3 className="font-display mt-4 text-4xl leading-tight text-cocoa md:text-5xl">
             تفاصيل صغيرة تصنع فرقاً كبيراً.
           </h3>
@@ -616,7 +616,7 @@ function StatsSection() {
               data-reveal-delay={(i % 4) + 1}
             >
               <div className="font-display text-5xl text-rose-gold md:text-6xl">{s.v}</div>
-              <div className="mt-2 text-xs tracking-[0.3em] text-cocoa-soft">{s.l}</div>
+              <div className="mt-2 text-xs tracking-normal text-cocoa-soft">{s.l}</div>
             </div>
           ))}
         </div>
@@ -647,7 +647,7 @@ function TestimonialSection() {
     <SectionShell id="testimonials" className="flex items-center">
       <div className="mx-auto w-full max-w-7xl">
         <div className="mb-12 text-center" data-reveal>
-          <p className="text-4xl tracking-[0.5em] text-rose-gold">آراء عميلاتنا</p>
+          <p className="text-4xl tracking-normal text-rose-gold">آراء عميلاتنا</p>
           <h3 className="font-display mt-4 text-4xl leading-tight text-cocoa md:text-5xl">
             تجاربٌ حقيقية… بكلماتهن.
           </h3>
@@ -672,7 +672,7 @@ function TestimonialSection() {
                 <div className="h-10 w-10 rounded-full bg-rose-gold" />
                 <div>
                   <div className="text-sm text-cocoa">{r.name}</div>
-                  <div className="text-[10px] tracking-[0.3em] text-cocoa-soft">{r.role}</div>
+                  <div className="text-[10px] tracking-normal text-cocoa-soft">{r.role}</div>
                 </div>
               </div>
             </article>
@@ -695,7 +695,7 @@ function FaqSection() {
     <SectionShell id="faq" className="flex items-center">
       <div className="mx-auto flex w-full max-w-4xl flex-col items-center gap-12">
         <div className="text-center" data-reveal>
-          <p className="text-4xl tracking-[0.5em] text-rose-gold">الأسئلة الشائعة</p>
+          <p className="text-4xl tracking-normal text-rose-gold">الأسئلة الشائعة</p>
           <h3 className="font-display mt-4 text-4xl leading-tight text-cocoa md:text-5xl">
             كل ما تودّين معرفته
             <br /> قبل زيارتكِ.
@@ -746,7 +746,7 @@ function ContactSection() {
     <SectionShell id="contact" className="flex items-center">
       <div className="mx-auto w-full max-w-7xl">
         <div className="mb-12 text-center" data-reveal>
-          <p className="text-4xl tracking-[0.5em] text-rose-gold">تواصلي معنا</p>
+          <p className="text-4xl tracking-normal text-rose-gold">تواصلي معنا</p>
           <h3 className="font-display mt-4 text-4xl leading-tight text-cocoa md:text-6xl">
             احجزي موعدكِ الآن.
           </h3>
@@ -766,7 +766,7 @@ function ContactSection() {
               <Field label="الاسم الكامل" placeholder="مثال: نورة العتيبي" />
               <Field label="رقم الجوال" placeholder="05xxxxxxxx" type="tel" />
               <div>
-                <label className="block text-xs tracking-[0.3em] text-cocoa-soft">
+                <label className="block text-xs tracking-normal text-cocoa-soft">
                   الخدمة المطلوبة
                 </label>
                 <select className="mt-2 w-full rounded-2xl border border-cocoa/15 bg-white/60 px-4 py-3 text-sm text-cocoa outline-none transition focus:border-rose-deep/40">
@@ -782,7 +782,7 @@ function ContactSection() {
               <Field label="اليوم المفضّل" type="date" />
             </div>
             <div className="mt-4">
-              <label className="block text-xs tracking-[0.3em] text-cocoa-soft">ملاحظات</label>
+              <label className="block text-xs tracking-normal text-cocoa-soft">ملاحظات</label>
               <textarea
                 rows={3}
                 placeholder="أي تفاصيل تودّين إخبارنا بها…"
@@ -791,7 +791,7 @@ function ContactSection() {
             </div>
             <button
               type="submit"
-              className="mt-6 w-full rounded-full px-10 py-4 text-sm tracking-[0.3em] text-white shadow-[0_20px_50px_-15px_rgba(183,110,80,0.6)] transition hover:-translate-y-0.5 hover:opacity-95 bg-rose-gold"
+              className="mt-6 w-full rounded-full px-10 py-4 text-sm tracking-normal text-white shadow-[0_20px_50px_-15px_rgba(183,110,80,0.6)] transition hover:-translate-y-0.5 hover:opacity-95 bg-rose-gold"
             >
               احجزي موعدكِ
             </button>
@@ -843,7 +843,7 @@ function Field({
 }) {
   return (
     <div>
-      <label className="block text-xs tracking-[0.3em] text-cocoa-soft">{label}</label>
+      <label className="block text-xs tracking-normal text-cocoa-soft">{label}</label>
       <input
         type={type}
         placeholder={placeholder}
@@ -885,7 +885,7 @@ function Footer() {
           </p>
         </div>
         <div>
-          <h5 className="text-xs tracking-[0.3em] text-rose-gold">روابط سريعة</h5>
+          <h5 className="text-xs tracking-normal text-rose-gold">روابط سريعة</h5>
           <ul className="mt-4 space-y-2 text-sm text-cocoa-soft">
             {links.map(([h, l]) => (
               <li key={h}>
@@ -895,7 +895,7 @@ function Footer() {
           </ul>
         </div>
         <div>
-          <h5 className="text-xs tracking-[0.3em] text-rose-gold">تابعينا</h5>
+          <h5 className="text-xs tracking-normal text-rose-gold">تابعينا</h5>
           <div className="mt-4 flex flex-wrap gap-2">
             <SocialDot icon={FaTiktok} label="تيك توك" />
             <SocialDot icon={FaSnapchat} label="سناب شات" />
@@ -903,7 +903,7 @@ function Footer() {
           </div>
         </div>
       </div>
-      <div className="mx-auto mt-10 max-w-7xl border-t border-cocoa/10 pt-6 text-center text-[11px] tracking-[0.3em] text-cocoa-soft">
+      <div className="mx-auto mt-10 max-w-7xl border-t border-cocoa/10 pt-6 text-center text-[11px] tracking-normal text-cocoa-soft">
         © {new Date().getFullYear()} مجموعة تركي عمر.
       </div>
     </footer>

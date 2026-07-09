@@ -3,6 +3,7 @@ import { Environment, AdaptiveDpr } from "@react-three/drei";
 import { EffectComposer, Bloom } from "@react-three/postprocessing";
 import { Suspense, useEffect, useRef, useState } from "react";
 import Flower from "./Flower";
+import { FlowerErrorBoundary } from "./FlowerErrorBoundary";
 
 export type FlowerState = {
   x: number; // viewport units (-1..1)
@@ -50,7 +51,9 @@ export default function FlowerScene({
         opacity: 1,
         transition: "opacity 0.6s ease",
       }}
+      
     >
+      <FlowerErrorBoundary>
       <Canvas
         dpr={[1, 1.6]}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
@@ -73,6 +76,7 @@ export default function FlowerScene({
           <AdaptiveDpr pixelated={false} />
         </Suspense>
       </Canvas>
+      </FlowerErrorBoundary>
     </div>
   );
 }
